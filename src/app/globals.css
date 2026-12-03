@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Tokens visuales oficiales de NEA Revestimientos S.R.L. */
+@theme inline {
+  --color-brand-charcoal: #3D3D3D;
+  --color-brand-ink: #18181B;
+  --color-brand-cyan: #25B5DC;
+  --color-brand-cyan-hover: #1C98BA;
+  --color-brand-cyan-soft: #E8F8FC;
+  --color-brand-stone: #F6F5F2;
+  --color-brand-border: #E4E2DC;
+
+  --font-display: var(--font-jost), "Jost", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+/* Base arquitectónica sobria y legible */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #18181B;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #18181B;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: #25B5DC;
+    color: #FFFFFF;
+  }
+}
+
+/* Utilidad para ocultar barras de desplazamiento en carruseles táctiles sin perder accesibilidad */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
