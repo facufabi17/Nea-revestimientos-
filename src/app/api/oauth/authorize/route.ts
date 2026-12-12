@@ -34,8 +34,11 @@ const HTML_SECURITY_HEADERS: Record<string, string> = {
   "X-Frame-Options": "DENY",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
+  // Se permite https: en form-action porque Chrome aplica esta directiva también a la redirección 302
+  // tras el POST hacia Google/Gemini (oauth-redirect.googleusercontent.com -> gemini.google.com).
+  // El destino exacto sigue validándose estrictamente en el servidor contra allowedRedirectOrigins.
   "Content-Security-Policy":
-    "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
+    "default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https:; frame-ancestors 'none'",
 };
 
 function renderErrorPage(titulo: string, detalle: string, status = 400): Response {

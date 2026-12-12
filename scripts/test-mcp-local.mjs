@@ -329,6 +329,12 @@ async function runOAuthAndMcpFlowTests() {
 
     const getRes = await fetch(authUrl, { redirect: "manual" });
     assert.equal(getRes.status, 200);
+    const csp = getRes.headers.get("content-security-policy") || "";
+    assert.match(
+      csp,
+      /form-action 'self' https:/,
+      "La CSP debe permitir redirecciones HTTPS post-POST en Chrome"
+    );
     const html = await getRes.text();
     assert.match(html, /NEA Revestimientos/);
     assert.match(html, /name="password"/);
