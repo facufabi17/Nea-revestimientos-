@@ -21,7 +21,23 @@ export interface ProductGalleryProps {
   isNew?: boolean;
 }
 
-const defaultLabels = ["Aplicado en obra", "Detalle del material", "Vista complementaria"];
+// Determina una etiqueta descriptiva precisa según el tipo de fotografía del material
+function getImageLabel(src: string, index: number): string {
+  const lower = src.toLowerCase();
+  if (lower.includes("-obra")) return "Aplicado en obra";
+  if (lower.includes("aplicacion")) return "Aplicación en obra";
+  if (lower.includes("cobertura")) return "Cobertura base";
+  if (lower.includes("muestra")) return "Muestra PlasterCOLOR";
+  if (
+    lower.includes("textura") ||
+    lower.includes("detalle") ||
+    lower.includes("dur-natural-")
+  ) {
+    return "Textura del material";
+  }
+  const fallback = ["Vista principal", "Detalle del material", "Vista complementaria"];
+  return fallback[index] ?? `Vista ${index + 1}`;
+}
 
 export function ProductGallery({
   images,
@@ -36,8 +52,7 @@ export function ProductGallery({
   const [isZoomed, setIsZoomed] = useState(false);
 
   const currentImage = safeImages[activeIndex] ?? safeImages[0]!;
-  const currentLabel =
-    defaultLabels[activeIndex] ?? `Vista ${activeIndex + 1}`;
+  const currentLabel = getImageLabel(currentImage, activeIndex);
 
   const goPrevious = useCallback(() => {
     setIsZoomed(false);
@@ -153,7 +168,7 @@ export function ProductGallery({
         <div className="grid grid-cols-4 gap-3 sm:grid-cols-5">
           {safeImages.map((src, index) => {
             const isSelected = index === activeIndex;
-            const label = defaultLabels[index] ?? `Vista ${index + 1}`;
+            const label = getImageLabel(src, index);
             return (
               <button
                 key={`${src}-${index}`}

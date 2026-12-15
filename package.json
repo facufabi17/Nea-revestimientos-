@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "generate:tfactura-docs": "node scripts/generar-tfactura-docs.mjs",
     "test:mcp": "node scripts/test-mcp-local.mjs"
   },
   "dependencies": {

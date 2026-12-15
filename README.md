@@ -2,7 +2,7 @@
 
 Aplicación web de catálogo arquitectónico desarrollada con **Next.js 16 (App Router)**, **TypeScript estricto**, **Tailwind CSS** y **Lucide React**, optimizada para generación estática (SSG) y despliegue inmediato en **Vercel**.
 
-Además del showroom digital, el proyecto expone un **servidor MCP remoto de Tango Factura Online** en `/mcp` (transporte **Streamable HTTP stateless**, 46 herramientas oficiales y autenticación **OAuth 2.1 + PKCE S256** sin base de datos) listo para conectarse directamente desde la app de **Gemini**.
+Además del showroom digital, el proyecto expone un **servidor MCP remoto de Tango Factura Online (v2.0)** en `/mcp` (transporte **Streamable HTTP stateless**, 51 herramientas oficiales, 95 documentos oficiales embebidos y autenticación **OAuth 2.1 + PKCE S256** sin base de datos) listo para conectarse directamente desde la app de **Gemini**.
 
 ---
 
@@ -21,7 +21,8 @@ Abrí `http://localhost:3000` en tu navegador.
 - `npm run typecheck`: valida tipado estricto de TypeScript.
 - `npm run lint`: ejecuta ESLint sin warnings.
 - `npm run build`: compila la aplicación, genera estáticamente (SSG) las páginas del catálogo y construye los endpoints dinámicos del MCP.
-- `npm run test:mcp`: ejecuta las pruebas automatizadas locales del validador de compras, descubrimiento `.well-known`, flujo OAuth 2.1 + PKCE y llamadas MCP (`initialize`, `tools/list` con 46 tools y `tools/call`). *(Requiere haber corrido `npm run build` previamente).*
+- `npm run generate:tfactura-docs`: regenera `src/lib/tfactura/docs-data.json` a partir de los 95 markdowns locales de `Tango Oficial NEA MCP/salida_tangofactura_md/`.
+- `npm run test:mcp`: ejecuta las pruebas automatizadas locales de los validadores de escritura, descubrimiento `.well-known`, flujo OAuth 2.1 + PKCE y llamadas MCP (`initialize` v2.0.0, `tools/list` con 51 tools y annotations, `resources/list`, `resources/read` sobre `tfactura://docs` y `tools/call`). *(Requiere haber corrido `npm run build` previamente).*
 
 ---
 
@@ -51,7 +52,7 @@ Abrí `src/data/products.ts` y agregá un nuevo objeto siguiendo el modelo `Prod
 
 El servidor expone los siguientes endpoints estándar:
 
-- `POST /mcp` (más `GET`, `DELETE` y `OPTIONS` con CORS): transporte MCP **Streamable HTTP stateless** con las **46 tools** de Tango Factura (32 de lectura + 14 de escritura con confirmación obligatoria `confirmado=true`).
+- `POST /mcp` (más `GET`, `DELETE` y `OPTIONS` con CORS): transporte MCP **Streamable HTTP stateless** con las **51 tools** de Tango Factura (37 de lectura + 14 de escritura con validadores previos y confirmación obligatoria `confirmado=true`) y los recursos `tfactura://docs` y `tfactura://docs/{endpoint}`.
 - `GET /.well-known/oauth-protected-resource` y `GET /.well-known/oauth-protected-resource/mcp`: descubrimiento RFC 9728.
 - `GET /.well-known/oauth-authorization-server`: metadatos OAuth 2.1 RFC 8414.
 - `GET / POST /api/oauth/authorize`: pantalla de aprobación protegida por contraseña de administrador (`MCP_ADMIN_PASSWORD`) + PKCE `S256`.
@@ -107,4 +108,4 @@ Luego ejecutá un **Redeploy** en Vercel para que las variables queden activas.
 3. Hacé clic en **Conectar / Autorizar**.
 4. Gemini descubrirá automáticamente `/.well-known/oauth-protected-resource` y `/.well-known/oauth-authorization-server` y abrirá la pantalla de autorización de **NEA Revestimientos S.R.L.** en `https://<tu-dominio-en-vercel>/api/oauth/authorize`.
 5. Ingresá tu **`MCP_ADMIN_PASSWORD`** y presioná **Autorizar conexión**.
-6. Gemini recibirá el código OAuth, lo canjeará con PKCE `S256` en `/api/oauth/token` y dejará vinculadas las **46 herramientas** de Tango Factura Online (con las reglas de seguridad y confirmación previa cargadas en las instrucciones del servidor).
+6. Gemini recibirá el código OAuth, lo canjeará con PKCE `S256` en `/api/oauth/token` y dejará vinculadas las **51 herramientas** y la documentación oficial embebida de Tango Factura Online (con las reglas de seguridad y confirmación previa cargadas en las instrucciones del servidor).

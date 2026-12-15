@@ -50,12 +50,12 @@ export const categories: Category[] = [
     tituloLineaSuperior: "Color y textura mineral.",
     tituloDestacado: "Alternativa a la pintura.",
     descripcionCorta:
-      "Revoques finos con color incorporado, texturados y revestimientos plásticos continuos.",
+      "Revestimientos texturados de capa fina Premecol: Dur Color, Dur Natural, Forma, RP, Paint y Fondo Color.",
     descripcion:
-      "Los Plasters son revestimientos continuos y revoques finos con color incorporado en masa —una alternativa decorativa superior a la pintura convencional—. Disimulan imperfecciones, resisten la intemperie, son impermeables y logran acabados minerales de gran durabilidad.",
+      "Revestimientos texturados de capa fina (espesores entre 1 y 3 mm) que representan el paso final sobre revoques impermeabilizados y nivelados. Corrigen imperfecciones, aportan color incorporado y ofrecen terminaciones continuas para interiores y fachadas en 21 colores estándar y más de 1.000 tonos con sistema tintométrico PlasterCOLOR.",
     notaTecnica:
-      "¿Qué es un Plaster? Es un revestimiento plástico o mineral listo para aplicar a llana o rodillo que reemplaza el revoque fino y la pintura tradicional en un solo paso, brindando textura arquitectónica, elasticidad anti-fisuras y mínimo mantenimiento.",
-    imagen: "/images/productos/plaster-texturado-fino-obra.webp",
+      "¿Qué es un Plaster? Es un revestimiento acrílico o símil piedra listo para aplicar a llana, rodillo o soplete que reemplaza revoque fino y pintura en un solo paso. Toda la línea Premecol Plaster cuenta con catálogo estándar de 21 colores, sistema tintométrico PlasterCOLOR (+1.000 tonos) y base previa Fondo Color.",
+    imagen: "/images/plasters/dur-natural-obra.webp",
     icono: "paintbrush",
     orden: 4,
   },

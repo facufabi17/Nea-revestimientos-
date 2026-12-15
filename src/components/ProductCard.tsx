@@ -149,10 +149,12 @@ export function ProductCard({ product, layout = "grid" }: ProductCardProps) {
           </span>
         </div>
 
-        {/* Etiqueta sutil de textura al hacer hover si hay segunda imagen */}
+        {/* Etiqueta sutil de vista alternativa al hacer hover si hay segunda imagen */}
         {hoverImage && (
           <span className="pointer-events-none absolute right-3 bottom-3 bg-brand-ink/75 px-2 py-0.5 text-[10px] font-medium tracking-wider text-white uppercase opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100">
-            Vista detalle
+            {hoverImage.toLowerCase().includes("obra")
+              ? "Ver en obra"
+              : "Vista detalle"}
           </span>
         )}
       </div>
