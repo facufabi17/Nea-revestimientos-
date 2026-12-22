@@ -3,15 +3,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ChevronRight } from "lucide-react";
 import { CatalogFilters } from "@/components/CatalogFilters";
-import { CategoryPills } from "@/components/CategoryPills";
-import {
-  getAllCategories,
-  getAllProducts,
-  getProductCountByCategory,
-} from "@/lib/catalog";
-import type { CategorySlug } from "@/types/catalog";
+import { getAllCategories, getAllProducts } from "@/lib/catalog";
 
-// Página del catálogo general (/catalogo) con filtros interactivos y navegación rápida
+// Página del catálogo general (/catalogo) con filtros interactivos
 
 export const metadata: Metadata = {
   title: "Catálogo Digital Completo",
@@ -23,18 +17,10 @@ export default function CatalogPage() {
   const categories = getAllCategories();
   const products = getAllProducts();
 
-  const productCounts = categories.reduce(
-    (acc, category) => {
-      acc[category.slug] = getProductCountByCategory(category.slug);
-      return acc;
-    },
-    {} as Record<CategorySlug, number>
-  );
-
   return (
     <div className="bg-white">
       {/* Encabezado arquitectónico del catálogo */}
-      <section className="border-b border-brand-border bg-brand-stone py-10 sm:py-14">
+      <section className="border-b border-brand-border bg-brand-stone py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Ruta de navegación"
@@ -54,24 +40,11 @@ export default function CatalogPage() {
                 Catálogo digital.
               </span>
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
-              Buscá por nombre, código SKU, acabado, marca o tipo de uso para
-              encontrar el revestimiento exacto que necesita tu proyecto.
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">
+              Buscá por nombre, código SKU, acabado, marca o uso para encontrar
+              el material ideal para tu obra.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* Acceso rápido circular por categoría */}
-      <section className="border-b border-brand-border bg-white py-6">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <CategoryPills
-            categories={categories}
-            productCounts={productCounts}
-            activeSlug="todos"
-            showAllOption
-            totalProducts={products.length}
-          />
         </div>
       </section>
 

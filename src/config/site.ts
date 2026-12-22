@@ -20,10 +20,11 @@ export const siteConfig = {
       "Hola NEA Revestimientos, quiero solicitar asesoramiento sobre materiales del catálogo digital.",
   },
   ubicacion: {
-    direccion: "Av. Sarmiento 1450, Resistencia",
-    provinciaPais: "Chaco, Argentina — Región NEA",
+    direccion: "Av. 9 de Julio 3447, Resistencia",
+    provinciaPais: "Chaco, Argentina",
     referencia: "Showroom y atención a estudios de arquitectura y obras",
-    googleMapsUrl: "https://maps.google.com/?q=Resistencia+Chaco+Argentina",
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Av.+9+de+Julio+3447,+Resistencia,+Chaco",
   },
   horarios: [
     { dias: "Lunes a Viernes", horario: "08:00 a 12:30 hs · 16:00 a 20:00 hs" },

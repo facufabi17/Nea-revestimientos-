@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ChevronRight } from "lucide-react";
+import { PlasterProductView } from "@/components/PlasterProductView";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductPurchasePanel } from "@/components/ProductPurchasePanel";
 import { categoryMap } from "@/data/categories";
+import { getPlasterLineByProductSlug } from "@/data/plasters";
 import {
   getAllProducts,
   getProductBySlug,
@@ -66,6 +68,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   }
 
   const category = categoryMap[product.categoria];
+  const plasterLine = getPlasterLineByProductSlug(product.slug);
   const relatedProducts = getRelatedProducts(product, 3);
 
   return (
@@ -111,21 +114,25 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       {/* Cuerpo principal de la ficha técnica */}
       <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Galería interactiva con lightbox */}
-            <div className="lg:col-span-7">
-              <ProductGallery
-                images={product.imagenes}
-                productName={product.nombre}
-                isNew={product.nuevo}
-              />
-            </div>
+          {plasterLine ? (
+            <PlasterProductView line={plasterLine} category={category} />
+          ) : (
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+              {/* Galería interactiva con lightbox */}
+              <div className="lg:col-span-7">
+                <ProductGallery
+                  images={product.imagenes}
+                  productName={product.nombre}
+                  isNew={product.nuevo}
+                />
+              </div>
 
-            {/* Datos técnicos, selector de colores y CTA WhatsApp */}
-            <div className="lg:col-span-5">
-              <ProductPurchasePanel product={product} category={category} />
+              {/* Datos técnicos, selector de colores y CTA WhatsApp */}
+              <div className="lg:col-span-5">
+                <ProductPurchasePanel product={product} category={category} />
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 

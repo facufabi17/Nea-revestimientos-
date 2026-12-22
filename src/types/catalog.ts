@@ -64,3 +64,58 @@ export interface Category {
   icono: CategoryIconName;
   orden: number;
 }
+
+// Identificadores de las 6 líneas oficiales de Premecol Plaster
+export type PlasterLineId =
+  | "dur-color"
+  | "forma"
+  | "dur-natural"
+  | "rp"
+  | "paint"
+  | "fondo";
+
+// Muestra de color con fotografía real de textura o tono hexadecimal
+export interface PlasterColorSwatch {
+  nombre: string;
+  slug: string;
+  imagen?: string;
+  hex: string;
+}
+
+// Versión / granulometría / textura dentro de una línea de Premecol Plaster
+export interface PlasterVersion {
+  id: string;
+  nombre: string;
+  etiquetaCorta: string;
+  descripcion: string;
+  imagenDestacada: string;
+  colores: PlasterColorSwatch[];
+}
+
+// Modelo completo de cada una de las 6 líneas de Premecol Plaster
+export interface PlasterLine {
+  id: PlasterLineId;
+  productSlug: string;
+  codigo: string;
+  nombre: string;
+  nombreCorto: string;
+  familia: string;
+  etiquetaHero: string;
+  descripcionCorta: string;
+  descripcion: string;
+  envase: string;
+  imagenPortada: string;
+  obras: string[];
+  versiones: PlasterVersion[];
+  // Indica si cada versión posee fotos individuales de textura por color (ej. Dur Color Liso vs Labrado)
+  coloresPropiosPorVersion?: boolean;
+  sistemaTintometrico: boolean;
+  notaColores?: string;
+  fichaTecnicaUrl: string;
+  aplicacion: string;
+  soportes: string;
+  terminacion: string;
+  especificaciones: ProductSpecifications;
+  destacado?: boolean;
+  nuevo?: boolean;
+}

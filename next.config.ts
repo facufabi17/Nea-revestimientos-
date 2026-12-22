@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   images: {
     // Soporte optimizado para imágenes modernas (incluyendo WebP locales y remotas)
     formats: ["image/avif", "image/webp"],
+    // Calidades habilitadas para preservar máxima nitidez en texturas minerales y fotografías de obra
+    qualities: [75, 90, 95],
     // Patrones remotos habilitados para proveedores de almacenamiento y prototipado
     remotePatterns: [
       {

@@ -2,17 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ChevronRight, Info } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { CatalogFilters } from "@/components/CatalogFilters";
-import { CategoryPills } from "@/components/CategoryPills";
+import { PlasterCatalogShowroom } from "@/components/PlasterCatalogShowroom";
+import { plasterLines } from "@/data/plasters";
 import {
   getAllCategories,
-  getAllProducts,
   getCategoryBySlug,
-  getProductCountByCategory,
   getProductsByCategory,
 } from "@/lib/catalog";
-import type { CategorySlug } from "@/types/catalog";
 
 // Página estática (SSG) para cada categoría del catálogo: /catalogo/[categoria]
 
@@ -64,22 +62,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     notFound();
   }
 
-  const allCategories = getAllCategories();
-  const allProducts = getAllProducts();
   const categoryProducts = getProductsByCategory(category.slug);
-
-  const productCounts = allCategories.reduce(
-    (acc, cat) => {
-      acc[cat.slug] = getProductCountByCategory(cat.slug);
-      return acc;
-    },
-    {} as Record<CategorySlug, number>
-  );
 
   return (
     <div className="bg-white">
-      {/* Encabezado de categoría con bloque gráfico celeste */}
-      <section className="border-b border-brand-border bg-brand-stone py-10 sm:py-14">
+      {/* Encabezado limpio y compacto de categoría */}
+      <section className="border-b border-brand-border bg-brand-stone py-8 sm:py-11">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Ruta de navegación"
@@ -101,75 +89,52 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </span>
           </nav>
 
-          <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <p className="font-display text-xs font-semibold tracking-[0.22em] text-brand-cyan uppercase">
-                Categoría · {category.nombre}
-              </p>
-              <h1 className="mt-2 font-display text-3xl font-medium leading-tight text-brand-ink sm:text-5xl">
-                <span className="block">{category.tituloLineaSuperior}</span>
-                <span className="mt-2 inline-block bg-brand-cyan px-3 py-0.5 text-white">
+          <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <h1 className="font-display text-3xl font-medium leading-tight text-brand-ink sm:text-4xl">
+                <span>{category.tituloLineaSuperior} </span>
+                <span className="mt-1 inline-block bg-brand-cyan px-2.5 py-0.5 text-white">
                   {category.tituloDestacado}
                 </span>
               </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-zinc-600">
                 {category.descripcion}
               </p>
             </div>
 
-            <div className="lg:col-span-4 lg:text-right">
-              <span className="inline-block border border-brand-border bg-white px-4 py-2 text-xs font-medium text-zinc-600">
-                <strong className="font-display text-base font-semibold text-brand-ink">
-                  {categoryProducts.length}
-                </strong>{" "}
-                {categoryProducts.length === 1
-                  ? "material disponible"
-                  : "materiales disponibles"}
-              </span>
-            </div>
+            <span className="inline-block self-start border border-brand-border bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 lg:self-auto">
+              <strong className="font-display text-sm font-semibold text-brand-ink">
+                {categoryProducts.length}
+              </strong>{" "}
+              {category.slug === "plasters"
+                ? "líneas Premecol Plaster"
+                : categoryProducts.length === 1
+                  ? "material"
+                  : "materiales"}
+            </span>
           </div>
+        </div>
+      </section>
 
-          {/* Nota explicativa destacada (clave para categorías técnicas como Plasters) */}
-          {category.notaTecnica && (
-            <div className="mt-6 flex items-start gap-3 border-l-4 border-brand-cyan bg-brand-cyan-soft/75 px-4 py-3.5 text-sm text-brand-ink">
-              <Info
-                className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan"
-                aria-hidden="true"
+      {/* Catálogo visual interactivo para Plasters o filtros estándar para el resto */}
+      <section className="py-8 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {category.slug === "plasters" ? (
+            <PlasterCatalogShowroom lines={plasterLines} />
+          ) : (
+            <Suspense
+              fallback={
+                <div className="border border-brand-border bg-brand-stone/50 p-10 text-center text-sm text-zinc-500">
+                  Cargando productos...
+                </div>
+              }
+            >
+              <CatalogFilters
+                products={categoryProducts}
+                lockedCategory={category.slug}
               />
-              <p className="leading-relaxed">{category.notaTecnica}</p>
-            </div>
+            </Suspense>
           )}
-        </div>
-      </section>
-
-      {/* Navegación rápida entre categorías */}
-      <section className="border-b border-brand-border bg-white py-6">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <CategoryPills
-            categories={allCategories}
-            productCounts={productCounts}
-            activeSlug={category.slug}
-            showAllOption
-            totalProducts={allProducts.length}
-          />
-        </div>
-      </section>
-
-      {/* Filtros interactivos acotados a la categoría actual */}
-      <section className="py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Suspense
-            fallback={
-              <div className="border border-brand-border bg-brand-stone/50 p-10 text-center text-sm text-zinc-500">
-                Cargando productos...
-              </div>
-            }
-          >
-            <CatalogFilters
-              products={categoryProducts}
-              lockedCategory={category.slug}
-            />
-          </Suspense>
         </div>
       </section>
     </div>
