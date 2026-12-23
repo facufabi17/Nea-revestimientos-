@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Jost } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { Navbar } from "@/components/Navbar";
+import { SiteChrome } from "@/components/SiteChrome";
 import { siteConfig } from "@/config/site";
 import { getAllCategories, getAllProducts } from "@/lib/catalog";
 import "./globals.css";
@@ -73,9 +72,9 @@ export default function RootLayout({
   return (
     <html lang="es-AR" className={`${jost.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col bg-white text-brand-ink antialiased">
-        <Navbar categories={categories} products={products} />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <SiteChrome categories={categories} products={products}>
+          {children}
+        </SiteChrome>
       </body>
     </html>
   );

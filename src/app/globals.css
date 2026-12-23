@@ -52,3 +52,14 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Estilos de impresión limpios para comprobantes de entrega (/envios) */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #18181B !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
