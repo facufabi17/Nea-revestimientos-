@@ -177,6 +177,37 @@ export function ComprobanteEntregaModal({
                 <p className="text-xs text-zinc-500">Tel: {detalle.telefono}</p>
               )}
             </div>
+            {(detalle.costo_envio !== null || detalle.estado_pago) && (
+              <div className="border-t border-brand-border pt-3 sm:col-span-2">
+                <p className="text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
+                  Envío / Pago
+                </p>
+                <p className="mt-0.5 font-semibold text-brand-ink">
+                  {detalle.estado_pago === "paga_en_domicilio"
+                    ? "Paga en domicilio"
+                    : detalle.estado_pago === "pagado"
+                      ? "Pagado"
+                      : detalle.estado_pago === "sin_cargo"
+                        ? "Sin cargo"
+                        : "Presupuesto de envío"}
+                  {detalle.costo_envio !== null && (
+                    <span className="ml-2 font-mono">
+                      (
+                      {new Intl.NumberFormat("es-AR", {
+                        style: "currency",
+                        currency: "ARS",
+                        maximumFractionDigits:
+                          Number(detalle.costo_envio) % 1 === 0 ? 0 : 2,
+                      }).format(Number(detalle.costo_envio))}
+                      )
+                    </span>
+                  )}
+                </p>
+                {detalle.pago_notas && (
+                  <p className="text-xs text-zinc-500">{detalle.pago_notas}</p>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Mercadería entregada */}

@@ -40,6 +40,12 @@ const envioUpsertSchema = z.object({
   telefono: z.string().trim().nullable().optional(),
   horario_notas: z.string().trim().nullable().optional(),
   descripcion_cruda: z.string().trim().nullable().optional(),
+  costo_envio: z.coerce.number().nonnegative().nullable().optional(),
+  estado_pago: z
+    .enum(["pagado", "paga_en_domicilio", "sin_cargo"])
+    .nullable()
+    .optional(),
+  pago_notas: z.string().trim().max(250).nullable().optional(),
   items: z.array(envioItemSchema).default([]),
 });
 
@@ -135,6 +141,9 @@ export async function POST(request: Request) {
         telefono: envio.telefono ?? null,
         horario_notas: envio.horario_notas ?? null,
         descripcion_cruda: envio.descripcion_cruda ?? null,
+        costo_envio: envio.costo_envio ?? null,
+        estado_pago: envio.estado_pago ?? null,
+        pago_notas: envio.pago_notas ?? null,
         items: envio.items,
       };
 

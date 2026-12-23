@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Loader2, MapPin, X } from "lucide-react";
+import { Banknote, CheckCircle2, Loader2, MapPin, X } from "lucide-react";
 import { SignaturePad } from "@/components/envios/SignaturePad";
 import type { EnvioConFirma, EnvioUbicacionGps } from "@/types/envios";
 
@@ -197,6 +197,29 @@ export function RegistrarEntregaModal({
               </span>
             </p>
           </div>
+
+          {/* Recordatorio destacado si el repartidor debe cobrar en domicilio */}
+          {envio.estado_pago === "paga_en_domicilio" && (
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-amber-950">
+              <div className="flex items-center gap-2 text-xs font-semibold">
+                <Banknote
+                  className="h-4 w-4 shrink-0 text-amber-600"
+                  aria-hidden="true"
+                />
+                <span>Recordatorio: Cobrar en domicilio</span>
+              </div>
+              {envio.costo_envio !== null && (
+                <span className="font-mono text-sm font-bold text-amber-900">
+                  {new Intl.NumberFormat("es-AR", {
+                    style: "currency",
+                    currency: "ARS",
+                    maximumFractionDigits:
+                      Number(envio.costo_envio) % 1 === 0 ? 0 : 2,
+                  }).format(Number(envio.costo_envio))}
+                </span>
+              )}
+            </div>
+          )}
 
           {/* Pad de firma táctil */}
           <SignaturePad

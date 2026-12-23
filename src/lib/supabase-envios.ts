@@ -12,12 +12,22 @@ export function getSupabaseEnviosClient(): SupabaseClient {
     return cachedClient;
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL?.trim();
+  const supabaseUrlRaw = process.env.SUPABASE_URL?.trim();
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
-  if (!supabaseUrl || !serviceRoleKey) {
+  if (!supabaseUrlRaw || !serviceRoleKey) {
     throw new Error(
       "Faltan variables de entorno de Supabase (SUPABASE_URL y/o SUPABASE_SERVICE_ROLE_KEY)."
+    );
+  }
+
+  // Normalizamos al origen base (ej. https://xxxx.supabase.co) para tolerar rutas sobrantes como /rest/v1/
+  let supabaseUrl: string;
+  try {
+    supabaseUrl = new URL(supabaseUrlRaw).origin;
+  } catch {
+    throw new Error(
+      "SUPABASE_URL no tiene un formato de URL válido (debe ser https://<tu-proyecto>.supabase.co)."
     );
   }
 

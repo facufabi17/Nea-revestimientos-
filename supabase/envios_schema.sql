@@ -25,6 +25,9 @@ create table if not exists public.envios (
   telefono text,
   horario_notas text,
   descripcion_cruda text,
+  costo_envio numeric(12,2),
+  estado_pago text check (estado_pago in ('pagado', 'paga_en_domicilio', 'sin_cargo')),
+  pago_notas text,
   items jsonb not null default '[]'::jsonb,
   estado text not null default 'pendiente' check (estado in ('pendiente', 'entregado')),
   entregado_at timestamptz,
@@ -62,9 +65,13 @@ create trigger trg_envios_updated_at
   for each row
   execute function public.set_envios_updated_at();
 
--- Seguridad: habilitar RLS sin políticas públicas.
+-- Seguridad: habilitar RLS sin políticas públicas y otorgar permisos explícitos al rol service_role.
 -- Solo el backend de Next.js (con SUPABASE_SERVICE_ROLE_KEY) puede leer y escribir.
 alter table public.envios enable row level security;
+
+revoke all on table public.envios from anon, authenticated;
+grant usage on schema public to service_role;
+grant all on table public.envios to service_role;
 
 -- Bucket privado de Supabase Storage exclusivo para las firmas PNG de conformidad
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)

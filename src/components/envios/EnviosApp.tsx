@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
+  Banknote,
   CheckCircle2,
   Clock,
   Download,
@@ -75,6 +76,17 @@ function construirUrlMaps(direccion: string, localidad: string | null): string {
     .filter(Boolean)
     .join(", ");
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(consulta)}`;
+}
+
+function formatearMonedaArs(monto: number | null | undefined): string | null {
+  if (monto === null || monto === undefined || !Number.isFinite(Number(monto))) {
+    return null;
+  }
+  return new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: Number(monto) % 1 === 0 ? 0 : 2,
+  }).format(Number(monto));
 }
 
 export function EnviosApp({ initialAuthenticated }: EnviosAppProps) {
@@ -605,6 +617,76 @@ export function EnviosApp({ initialAuthenticated }: EnviosAppProps) {
                         )}
                       </div>
                     </div>
+
+                    {/* Costo / presupuesto del envío y estado de pago */}
+                    {(envio.costo_envio !== null || envio.estado_pago) && (() => {
+                      const montoFormateado = formatearMonedaArs(
+                        envio.costo_envio
+                      );
+                      const cobraEnDomicilio =
+                        envio.estado_pago === "paga_en_domicilio";
+                      const estaPagado = envio.estado_pago === "pagado";
+                      const esSinCargo = envio.estado_pago === "sin_cargo";
+
+                      return (
+                        <div
+                          className={[
+                            "rounded-xl border px-3.5 py-2.5 text-xs",
+                            cobraEnDomicilio
+                              ? "border-amber-300 bg-amber-50 text-amber-950"
+                              : estaPagado
+                                ? "border-emerald-200 bg-emerald-50/70 text-emerald-950"
+                                : "border-brand-border bg-brand-stone/70 text-brand-ink",
+                          ].join(" ")}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5 font-semibold">
+                              <Banknote
+                                className={[
+                                  "h-4 w-4 shrink-0",
+                                  cobraEnDomicilio
+                                    ? "text-amber-600"
+                                    : estaPagado
+                                      ? "text-emerald-600"
+                                      : "text-brand-cyan",
+                                ].join(" ")}
+                                aria-hidden="true"
+                              />
+                              <span>
+                                {cobraEnDomicilio
+                                  ? "Cobrar en domicilio"
+                                  : estaPagado
+                                    ? "Envío pagado"
+                                    : esSinCargo
+                                      ? "Envío sin cargo"
+                                      : "Presupuesto de envío"}
+                              </span>
+                            </div>
+
+                            {montoFormateado && (
+                              <span
+                                className={[
+                                  "font-mono text-sm font-bold",
+                                  cobraEnDomicilio
+                                    ? "text-amber-900"
+                                    : estaPagado
+                                      ? "text-emerald-800"
+                                      : "text-brand-ink",
+                                ].join(" ")}
+                              >
+                                {montoFormateado}
+                              </span>
+                            )}
+                          </div>
+
+                          {envio.pago_notas && (
+                            <p className="mt-1 text-[11px] opacity-85">
+                              {envio.pago_notas}
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })()}
 
                     {/* Horario / notas destacadas */}
                     {envio.horario_notas && (

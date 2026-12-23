@@ -1,6 +1,7 @@
 // Tipos estrictos del módulo privado de gestión de entregas (/envios)
 
 export type EnvioEstado = "pendiente" | "entregado";
+export type EnvioEstadoPago = "pagado" | "paga_en_domicilio" | "sin_cargo";
 
 // Renglón de mercadería a entregar dentro de un envío
 export interface EnvioItem {
@@ -30,6 +31,9 @@ export interface EnvioRecord {
   telefono: string | null;
   horario_notas: string | null;
   descripcion_cruda: string | null;
+  costo_envio: number | null;
+  estado_pago: EnvioEstadoPago | null;
+  pago_notas: string | null;
   items: EnvioItem[];
   estado: EnvioEstado;
   entregado_at: string | null;
