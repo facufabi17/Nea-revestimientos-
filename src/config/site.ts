@@ -18,6 +18,14 @@ export const siteConfig = {
     email: "ventas@nearevestimientos.com.ar",
     mensajeGeneralWhatsapp:
       "Hola NEA Revestimientos, quiero solicitar asesoramiento sobre materiales del catálogo digital.",
+    mensajeVendedorWhatsapp:
+      "Hola NEA Revestimientos, quiero chatear con un vendedor para consultar precios y stock.",
+    mensajeAsesoramientoWhatsapp:
+      "Hola NEA Revestimientos, necesito asesoramiento profesional para mi proyecto u obra.",
+    // URL del formulario de Google para recopilar opiniones de clientes (reemplazar por el enlace definitivo)
+    encuestaOpinionUrl:
+      process.env.NEXT_PUBLIC_OPINION_FORM_URL ||
+      "https://docs.google.com/forms/",
   },
   ubicacion: {
     direccion: "Av. 9 de Julio 3447, Resistencia",

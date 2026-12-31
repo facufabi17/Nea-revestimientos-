@@ -95,7 +95,13 @@ export function extractFilterOptions(items: Product[]): CatalogFilterOptions {
     )
   ).sort((a, b) => a.localeCompare(b, "es"));
 
-  const usosOrden: ProductUsage[] = ["Interior", "Exterior", "Piso", "Pared"];
+  const usosOrden: ProductUsage[] = [
+    "Interior",
+    "Exterior",
+    "Piso",
+    "Pared",
+    "Cielorraso",
+  ];
   const usosPresentes = new Set(
     items.flatMap((p) => p.especificaciones.uso ?? [])
   );

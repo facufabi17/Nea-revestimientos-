@@ -7,10 +7,9 @@ import {
   MessageSquareHeart,
 } from "lucide-react";
 import { CategoryPills } from "@/components/CategoryPills";
-import { NeaLogo } from "@/components/NeaLogo";
+import { HeroBannerSlider } from "@/components/HeroBannerSlider";
 import { ProductCard } from "@/components/ProductCard";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { siteConfig } from "@/config/site";
 import {
   getAllCategories,
   getAllProducts,
@@ -57,84 +56,11 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. HERO ARQUITECTÓNICO */}
-      <section className="relative overflow-hidden bg-brand-ink">
-        <div className="relative min-h-[540px] w-full sm:min-h-[600px] lg:min-h-[650px]">
-          <Image
-            src="/images/hero-showroom.webp"
-            alt="Espacio arquitectónico revestido con wall panel wood acústico, piedra travertino y porcelanato cemento"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          {/* Gradiente sobrio para legibilidad editorial */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-brand-ink/85 via-brand-ink/55 to-brand-ink/20"
-          />
-
-          <div className="relative z-10 mx-auto flex min-h-[540px] max-w-7xl flex-col justify-center px-4 py-16 sm:min-h-[600px] sm:px-6 lg:min-h-[650px] lg:px-8">
-            <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 border border-white/20 bg-brand-ink/50 px-3 py-1 text-[11px] font-medium tracking-[0.2em] text-zinc-200 uppercase backdrop-blur-xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" />
-                {siteConfig.lema}
-              </p>
-
-              {/* Título con recurso gráfico característico de @nearevestimientos */}
-              <h1 className="mt-6 font-display text-4xl font-medium leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                <span className="block">Un cambio de pared.</span>
-                <span className="mt-2.5 inline-block bg-brand-cyan px-3.5 py-1 text-white shadow-sm">
-                  Una nueva atmósfera.
-                </span>
-              </h1>
-
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-200 sm:text-lg">
-                {siteConfig.subtituloHero}. Explorá revestimientos cerámicos,
-                pisos técnicos, wall panels acústicos y plasters minerales
-                seleccionados para obras contemporáneas.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <Link
-                  href="/catalogo"
-                  className="inline-flex items-center justify-center gap-2 bg-white px-6 py-3.5 text-sm font-semibold tracking-wide text-brand-ink transition-colors hover:bg-brand-stone sm:text-base"
-                >
-                  <span>Explorar catálogo</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-
-                <WhatsAppButton
-                  variant="cyan"
-                  size="lg"
-                  label="Consultar por WhatsApp"
-                />
-              </div>
-
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-white/15 pt-5 text-xs text-zinc-300">
-                <span>
-                  <strong className="font-display text-sm text-white">
-                    {allProducts.length}+
-                  </strong>{" "}
-                  líneas en catálogo digital
-                </span>
-                <span>
-                  <strong className="font-display text-sm text-white">
-                    {categories.length}
-                  </strong>{" "}
-                  categorías arquitectónicas
-                </span>
-                <span>Atención a estudios y obras</span>
-              </div>
-            </div>
-
-            {/* Marca de agua institucional discreta en desktop */}
-            <div className="pointer-events-none absolute right-8 bottom-8 hidden opacity-70 lg:block">
-              <NeaLogo variant="minimal" size={64} minimalColor="#FFFFFF" />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. HERO ARQUITECTÓNICO CORREDIZO (CAMBIO AUTOMÁTICO CADA 5 SEGUNDOS) */}
+      <HeroBannerSlider
+        totalProducts={allProducts.length}
+        totalCategories={categories.length}
+      />
 
       {/* 2. BARRA HORIZONTAL DE ACCESO RÁPIDO (ESTILO HISTORIAS DESTACADAS) */}
       <section
@@ -313,7 +239,7 @@ export default function HomePage() {
               <WhatsAppButton
                 variant="cyan"
                 size="lg"
-                label="Solicitar asesoramiento"
+                label="Solicitar asesoramiento profesional"
               />
             </div>
           </div>

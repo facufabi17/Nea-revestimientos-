@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { Clock, ExternalLink, Mail, MapPin } from "lucide-react";
+import {
+  Clock,
+  ExternalLink,
+  Mail,
+  MapPin,
+  MessageSquareHeart,
+} from "lucide-react";
 import { NeaLogo } from "@/components/NeaLogo";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { siteConfig } from "@/config/site";
@@ -59,11 +65,20 @@ export function Footer() {
               y remodelaciones en toda la región NEA.
             </p>
 
-            <div className="mt-6">
+            <div className="mt-6 flex max-w-[240px] flex-col gap-2.5">
               <WhatsAppButton
                 variant="cyan"
                 size="sm"
-                label="Chatear por WhatsApp"
+                fullWidth
+                message={siteConfig.contacto.mensajeVendedorWhatsapp}
+                label="Chatear con vendedor"
+              />
+              <WhatsAppButton
+                variant="light"
+                size="sm"
+                fullWidth
+                message={siteConfig.contacto.mensajeAsesoramientoWhatsapp}
+                label="Asesoramiento profesional"
               />
             </div>
           </div>
@@ -187,14 +202,40 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Bloque de encuesta de opinión (Google Forms) */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
+          <div>
+            <p className="font-display text-base font-medium text-white">
+              Tu experiencia nos ayuda a mejorar
+            </p>
+            <p className="mt-0.5 text-xs text-zinc-400">
+              Contanos qué te pareció nuestra atención, el local o nuestros
+              productos.
+            </p>
+          </div>
+          <a
+            href={siteConfig.contacto.encuestaOpinionUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 border border-brand-cyan bg-brand-cyan/10 px-5 py-2.5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-brand-cyan"
+          >
+            <MessageSquareHeart
+              className="h-4 w-4 text-brand-cyan transition-colors group-hover:text-white"
+              aria-hidden="true"
+            />
+            <span>Queremos saber tu opinión</span>
+            <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+          </a>
+        </div>
+
         {/* Línea legal y aclaración de showroom */}
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} {siteConfig.nombre} — Todos los derechos reservados.
           </p>
           <p>
             Imágenes ilustrativas. Consultá stock, partidas y muestras físicas
-            en nuestro showroom.
+            en nuestro local.
           </p>
         </div>
       </div>

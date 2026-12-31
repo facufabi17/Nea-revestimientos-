@@ -190,7 +190,7 @@ export const plasterLines: PlasterLine[] = [
     especificaciones: {
       medidas: "Versiones: Liso y Labrado (1 a 3 mm)",
       acabado: "Con brillo mineral hidrofugante",
-      uso: ["Exterior", "Interior", "Pared"],
+      uso: ["Exterior", "Interior", "Pared", "Cielorraso"],
       rendimiento: "2 manos a llana · Secado 4 a 6 hs",
       presentacion: "Balde Premecol · 21 colores + tintométrico",
       coloresDisponibles: COLORES_DUR_COLOR_SEED.map((c) => c.nombre),
@@ -266,7 +266,7 @@ export const plasterLines: PlasterLine[] = [
     especificaciones: {
       medidas: "Fino, Entrefino, Medio y Grueso (1 a 3 mm)",
       acabado: "Texturado clásico (Rulato o Travertino)",
-      uso: ["Exterior", "Interior", "Pared"],
+      uso: ["Exterior", "Interior", "Pared", "Cielorraso"],
       rendimiento: "Previo Fondo Color · Aplicación a llana",
       presentacion: "Balde Premecol · 21 colores + tintométrico",
       coloresDisponibles: COLORES_FORMA_SEED.map((c) => c.nombre),
@@ -343,7 +343,7 @@ export const plasterLines: PlasterLine[] = [
     especificaciones: {
       medidas: "Capa pétrea 1 a 3 mm · 4 tonos minerales",
       acabado: "Símil piedra natural",
-      uso: ["Exterior", "Interior", "Pared"],
+      uso: ["Exterior", "Interior", "Pared", "Cielorraso"],
       rendimiento: "2 manos a llana sobre Fondo Color",
       presentacion: "Balde Premecol · Línea Dur Natural",
       coloresDisponibles: ["Buenos Aires", "Londres", "Madrid", "París"],
@@ -411,7 +411,7 @@ export const plasterLines: PlasterLine[] = [
     especificaciones: {
       medidas: "RP Clásico, RP Fibrado y RP Ultrafino",
       acabado: "Rodillable / Sopleteable con fibras",
-      uso: ["Exterior", "Interior", "Pared"],
+      uso: ["Exterior", "Interior", "Pared", "Cielorraso"],
       rendimiento: "2 manos a rodillo o soplete",
       presentacion: "Balde Premecol · 21 colores + tintométrico",
       coloresDisponibles: COLORES_RP_SEED.map((c) => c.nombre),
@@ -462,7 +462,7 @@ export const plasterLines: PlasterLine[] = [
     especificaciones: {
       medidas: "Recubrimiento líquido de renovación",
       acabado: "Mate altamente transpirable",
-      uso: ["Exterior", "Interior", "Pared"],
+      uso: ["Exterior", "Interior", "Pared", "Cielorraso"],
       rendimiento: "2 manos a rodillo, pincel o soplete",
       presentacion: "Balde Premecol · 21 colores + tintométrico",
       coloresDisponibles: COLORES_DUR_COLOR_SEED.map((c) => c.nombre),
@@ -513,7 +513,7 @@ export const plasterLines: PlasterLine[] = [
     especificaciones: {
       medidas: "Imprimación previa sin diluir",
       acabado: "Base mate al tono del revestimiento",
-      uso: ["Exterior", "Interior", "Pared"],
+      uso: ["Exterior", "Interior", "Pared", "Cielorraso"],
       rendimiento: "1 mano a rodillo o pincel · Secado 24 hs",
       presentacion: "Balde Premecol · Al tono elegido",
       coloresDisponibles: COLORES_DUR_COLOR_SEED.map((c) => c.nombre),

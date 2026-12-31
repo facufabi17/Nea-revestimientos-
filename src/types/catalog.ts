@@ -12,7 +12,12 @@ export type CategorySlug =
 // | "premezclas";
 
 // Usos técnicos admitidos por cada revestimiento o piso
-export type ProductUsage = "Interior" | "Exterior" | "Piso" | "Pared";
+export type ProductUsage =
+  | "Interior"
+  | "Exterior"
+  | "Piso"
+  | "Pared"
+  | "Cielorraso";
 
 // Identificadores de íconos minimalistas para la barra de acceso rápido por categoría
 export type CategoryIconName =
